@@ -18,8 +18,8 @@ debug = os.getenv('DEBUG')
 DEBUG = True if debug == 'True' else False
 
 # ALLOWED_HOSTS = ['127.0.0.1']
-
-CSRF_TRUSTED_ORIGINS = []
+ALLOWED_HOSTS = ['mukesh-pandey-portfolio.onrender.com', 'localhost', '127.0.0.1']
+CSRF_TRUSTED_ORIGINS = ['https://mukesh-pandey-portfolio.onrender.com']
 
 # Application definition
 
@@ -36,6 +36,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware', # add
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -113,7 +114,7 @@ STATIC_URL = '/static/'
 
 STATIC_ROOT = os.path.join(BASE_DIR / 'static')
 
-STATICFILES_DIRS = [ os.path.join(BASE_DIR / "statics"), ]
+# STATICFILES_DIRS = [ os.path.join(BASE_DIR / "statics"), ]
 
 MEDIA_URL = '/media/'
 
@@ -121,6 +122,8 @@ MEDIA_ROOT =  os.path.join(BASE_DIR / "media")
 
 # for tailwind css
 STATICFILES_DIRS = [BASE_DIR/"statics"]
+
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
