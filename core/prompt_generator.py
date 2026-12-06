@@ -57,7 +57,7 @@ Hobbies:
 - Gaming
 
 Personal Details:
-Date of Birth: September 16, 1998
+Date of Birth: September 16, 1999
 
 Professional Strengths:
 - Strong interest in learning new technologies

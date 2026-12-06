@@ -16,8 +16,9 @@ with open(TEMPLATE_PATH, "r", encoding="utf-8") as f:
 template = load(prompt_data)
 
 model = ChatGroq(
-    model="llama-3.1-8b-instant",
-    temperature=0.3
+    model="openai/gpt-oss-20b",
+    temperature=0.3,
+    api_key=os.getenv("GROQ_API_KEY")
 )
 
 chain = template | model
